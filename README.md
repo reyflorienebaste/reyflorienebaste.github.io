@@ -1,4 +1,4 @@
-# 👋 Hi, I'm Rey, a Site Reliability Engineer (SRE)
+# 👋 Hi! I'm Rey, a Site Reliability Engineer (SRE)
 
 I specialize in building, maintaining, and improving reliable infrastructure and applications across cloud environments.
 
