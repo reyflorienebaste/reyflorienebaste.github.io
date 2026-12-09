@@ -1,8 +1,10 @@
+## ⚠️ Website Notice
+Some content on this website is for testing, demonstration, or illustrative purposes only. Information may be incomplete, outdated, irrelevant, or subject to change as the website continues to evolve.
+
 # 👋 Hi! I'm Rey, a Site Reliability Engineer (SRE)
 
-I specialize in building, maintaining, and improving reliable infrastructure and applications across cloud environments.
-
-Passionate about automation, scalability, system reliability, and cloud-native technologies. Always exploring new tools and technologies to make systems more efficient, resilient, and observable!
+> I specialize in building, maintaining, and improving reliable infrastructure and applications across cloud environments.
+> Passionate about automation, scalability, system reliability, and cloud-native technologies. Always exploring new tools and technologies to make systems more efficient, resilient, and observable!
 
 ### 🛠️ Technical Skills
 - ☁️ Cloud: AWS, Azure
