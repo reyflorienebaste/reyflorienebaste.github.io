@@ -1,5 +1,5 @@
-## ⚠️ Website Notice
-Some content on this website is for testing, demonstration, or illustrative purposes only. Information may be incomplete, outdated, irrelevant, or subject to change as the website continues to evolve.
+## ⚠️ Page Notice
+Some content on this webpage is for testing, demonstration, or illustrative purposes only. Information may be incomplete, outdated, irrelevant, or subject to change as the webpage continues to evolve.
 
 # 👋 Hi! I'm Rey, a Site Reliability Engineer (SRE)
 
