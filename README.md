@@ -1,13 +1,12 @@
 ![](https://komarev.com/ghpvc/?username=your-reyflorienebaste&color=blue&style=for-the-badge)
 ![](https://hit.yhype.me/github/profile?account_id=41884280)
 
-## ⚠️ Page Notice
-Some content on this webpage is for testing, demonstration, or illustrative purposes only. Information may be incomplete, outdated, irrelevant, or subject to change as the webpage continues to evolve.
+> [!NOTE]
+> Some content on this webpage is for testing, demonstration, or illustrative purposes only. Information may be incomplete, outdated, irrelevant, or subject to change as the webpage continues to evolve.
 
 # 👋 Hi! I'm Rey, a Site Reliability Engineer (SRE)
-
-> I specialize in building, maintaining, and improving reliable infrastructure and applications across cloud environments.
-> Passionate about automation, scalability, system reliability, and cloud-native technologies. Always exploring new tools and technologies to make systems more efficient, resilient, and observable!
+I specialize in building, maintaining, and improving reliable infrastructure and applications across cloud environments.  
+Passionate about automation, scalability, system reliability, and cloud-native technologies. Always exploring new tools and technologies to make systems more efficient, resilient, and observable!
 
 ### 🛠️ Technical Skills
 - ☁️ Cloud: AWS, Azure
@@ -60,5 +59,8 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+
+##### Analytics counter from [GHPVC]
+[GHPVC]: https://github.com/antonkomarev/github-profile-views-counter/blob/master/README.md
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c019e46a003e4ea6a50f172ff2c9c009"}'></script><!-- End Cloudflare Web Analytics -->
