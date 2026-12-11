@@ -1,3 +1,4 @@
+## ![](https://komarev.com/ghpvc/?username=your-reyflorienebaste&color=blue&style=for-the-badge)
 ## ⚠️ Page Notice
 Some content on this webpage is for testing, demonstration, or illustrative purposes only. Information may be incomplete, outdated, irrelevant, or subject to change as the webpage continues to evolve.
 
@@ -57,3 +58,5 @@ Here are some ideas to get you started:
 - 😄 Pronouns: ...
 - ⚡ Fun fact: ...
 -->
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c019e46a003e4ea6a50f172ff2c9c009"}'></script><!-- End Cloudflare Web Analytics -->
