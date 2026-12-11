@@ -1,4 +1,6 @@
-## ![](https://komarev.com/ghpvc/?username=your-reyflorienebaste&color=blue&style=for-the-badge)
+![](https://komarev.com/ghpvc/?username=your-reyflorienebaste&color=blue&style=for-the-badge)
+![](https://hit.yhype.me/github/profile?account_id=41884280)
+
 ## ⚠️ Page Notice
 Some content on this webpage is for testing, demonstration, or illustrative purposes only. Information may be incomplete, outdated, irrelevant, or subject to change as the webpage continues to evolve.
 
