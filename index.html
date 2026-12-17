@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07090b" />
+    <title>Rey Floriene Caspe Baste — Site Reliability Engineer</title>
+    <meta
+      name="description"
+      content="Site Reliability Engineer passionate about cloud technologies, DevOps automation, and building reliable, scalable infrastructure. Experienced with AWS, Azure, Terraform, Docker, Kubernetes, and CI/CD."
+    />
+    <link rel="canonical" href="https://reyflorienebaste.github.io/" />
+    <meta property="og:title" content="Rey Floriene Caspe Baste" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:description"
+      content="Site Reliability Engineer passionate about cloud technologies, DevOps automation, and building reliable, scalable infrastructure. Experienced with AWS, Azure, Terraform, Docker, Kubernetes, and CI/CD."
+    />
+    <meta property="og:url" content="https://reyflorienebaste.github.io/" />
+    <meta property="og:site_name" content="Rey Floriene Caspe Baste" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Rey Floriene Caspe Baste" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;420;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07090b;
+        --ink: #e7f6ee;
+        --muted: #8aa396;
+        --dim: #5e756a;
+        --line: rgba(125, 232, 176, 0.22);
+        --green: #3dff9a;
+        --green-dim: #1c6b45;
+        --amber: #ffb020;
+        --cyan: #8eebff;
+        --glass: rgba(8, 14, 12, 0.62);
+        --sans: Outfit, "Segoe UI", sans-serif;
+        --mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+      body {
+        font-family: var(--sans);
+        font-weight: 420;
+        overflow: hidden;
+      }
+      button, a { font: inherit; color: inherit; }
+      button { background: none; border: 0; padding: 0; cursor: pointer; }
+      a { text-decoration: none; }
+
+      #webgl {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        display: block;
+      }
+
+      .grain,
+      .vignette {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+      .grain {
+        z-index: 1;
+        opacity: 0.09;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.85'/></svg>");
+      }
+      .vignette {
+        z-index: 1;
+        background:
+          radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.45) 100%),
+          linear-gradient(90deg, rgba(7, 9, 11, 0.72) 0%, rgba(7, 9, 11, 0.28) 42%, transparent 68%);
+      }
+      .scan {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.18;
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0 3px,
+          rgba(0, 0, 0, 0.28) 3px 4px
+        );
+      }
+
+      #scroller {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        overflow-y: auto;
+        scrollbar-width: none;
+        outline: none;
+      }
+      #scroller::-webkit-scrollbar { display: none; }
+      .step { height: 100%; }
+
+      .hud {
+        position: fixed;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .hud a,
+      .hud button { pointer-events: auto; }
+
+      .topbar,
+      .rail,
+      .bottombar,
+      .telemetry,
+      .stage {
+        position: absolute;
+      }
+
+      .topbar {
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 22px 14px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(to bottom, rgba(7, 9, 11, 0.78), transparent);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        letter-spacing: 0.18em;
+      }
+      .brand i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green);
+        display: block;
+        animation: pulse 2.2s ease-in-out infinite;
+      }
+      .topbar b { color: var(--ink); font-weight: 500; }
+      #clock { color: var(--cyan); }
+
+      .rail {
+        top: 50%;
+        left: 18px;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .rail button {
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(141, 232, 186, 0.38);
+        border-radius: 999px;
+        color: #d7f6e8;
+        background: rgba(7, 9, 11, 0.78);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+      .rail button[aria-current="true"] {
+        color: #062116;
+        background: var(--green);
+        border-color: var(--green);
+      }
+      .rail button:hover { border-color: var(--green); color: white; }
+      .rail button:focus-visible,
+      .actions a:focus-visible {
+        outline: 1px solid var(--green);
+        outline-offset: 3px;
+      }
+
+      .stage {
+        left: 88px;
+        right: 300px;
+        bottom: 78px;
+        top: 78px;
+        display: flex;
+        align-items: flex-end;
+      }
+      .panels { position: relative; width: min(520px, 100%); min-height: 280px; }
+      .panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(18px);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+      }
+      .panel.on { opacity: 1; visibility: visible; transform: none; }
+
+      .kicker {
+        margin: 0 0 12px;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--green);
+      }
+      h1, h2 {
+        margin: 0;
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 0.94;
+      }
+      h1 { font-size: clamp(2.7rem, 6vw, 5.4rem); max-width: 11ch; }
+      h2 { font-size: clamp(2rem, 4vw, 3.3rem); max-width: 16ch; }
+      .role {
+        margin: 16px 0 0;
+        font-size: 1.15rem;
+        color: var(--cyan);
+        letter-spacing: 0.01em;
+      }
+      .lede {
+        margin: 16px 0 0;
+        max-width: 46ch;
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.55;
+        font-weight: 300;
+      }
+      .motto {
+        margin: 22px 0 0;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      .actions a {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: rgba(7, 9, 11, 0.35);
+      }
+      .actions a.primary {
+        background: var(--green);
+        color: #062116;
+        border-color: var(--green);
+      }
+      .actions a:hover { border-color: var(--green); }
+
+      .groups { display: grid; gap: 14px; margin-top: 22px; }
+      .group { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: start; }
+      .group span {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--dim);
+        padding-top: 6px;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chips b {
+        font-weight: 500;
+        border: 1px solid var(--line);
+        background: var(--glass);
+        backdrop-filter: blur(8px);
+        border-radius: 999px;
+        padding: 6px 10px 6px 8px;
+        font-size: 0.92rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .chips i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 8px var(--green);
+        display: block;
+      }
+      .chips b.warn i { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+      .cards { display: grid; gap: 10px; margin-top: 20px; }
+      .card {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+      }
+      .card em {
+        font-family: var(--mono);
+        font-style: normal;
+        font-size: 11px;
+        color: var(--cyan);
+        letter-spacing: 0.08em;
+      }
+      .card strong { display: block; font-weight: 500; letter-spacing: -0.02em; }
+      .card p { margin: 3px 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+
+      .principles { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+      .principles li {
+        display: grid;
+        grid-template-columns: 16px 1fr;
+        gap: 10px;
+        align-items: start;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .principles li::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        margin-top: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 8px var(--green);
+      }
+
+      .fine {
+        margin-top: 18px;
+        color: var(--dim);
+        font-family: var(--mono);
+        font-size: 11px;
+        line-height: 1.5;
+        max-width: 52ch;
+      }
+
+      .telemetry {
+        top: 88px;
+        right: 18px;
+        width: 250px;
+        padding: 14px 14px 12px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(7, 10, 9, 0.55);
+        backdrop-filter: blur(12px);
+      }
+      .telemetry header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--dim);
+        margin-bottom: 8px;
+      }
+      .telemetry header span { color: var(--amber); }
+      #spark { width: 100%; height: 54px; display: block; }
+      .metrics { display: grid; gap: 8px; margin-top: 8px; }
+      .metrics div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        border-top: 1px solid rgba(125, 232, 176, 0.12);
+        padding-top: 7px;
+      }
+      .metrics dt { color: var(--dim); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .metrics dd { margin: 0; color: var(--ink); text-align: right; }
+
+      .bottombar {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 22px 16px;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      .track {
+        flex: 1;
+        height: 2px;
+        background: rgba(125, 232, 176, 0.15);
+        position: relative;
+      }
+      .track i {
+        position: absolute;
+        left: 0;
+        top: -1px;
+        height: 4px;
+        width: 0%;
+        background: var(--green);
+        box-shadow: 0 0 12px var(--green);
+      }
+      #hint { min-width: 18ch; }
+
+      .cross {
+        position: fixed;
+        z-index: 5;
+        width: 18px;
+        height: 18px;
+        margin: -9px 0 0 -9px;
+        border: 1px solid rgba(61, 255, 154, 0.7);
+        border-radius: 50%;
+        pointer-events: none;
+        mix-blend-mode: screen;
+        transition: transform 0.15s ease;
+      }
+      .cross::before,
+      .cross::after {
+        content: "";
+        position: absolute;
+        background: var(--green);
+      }
+      .cross::before { left: 50%; top: 3px; bottom: 3px; width: 1px; }
+      .cross::after { top: 50%; left: 3px; right: 3px; height: 1px; }
+
+      body.fallback { overflow: auto; height: auto; }
+      body.fallback #webgl,
+      body.fallback .grain,
+      body.fallback .scan,
+      body.fallback .vignette,
+      body.fallback #scroller,
+      body.fallback .cross,
+      body.fallback .telemetry,
+      body.fallback .rail { display: none; }
+      body.fallback .hud { position: relative; pointer-events: auto; }
+      body.fallback .topbar,
+      body.fallback .bottombar,
+      body.fallback .stage { position: relative; left: auto; right: auto; top: auto; bottom: auto; }
+      body.fallback .stage { display: block; padding: 28px 22px 48px; }
+      body.fallback .panel { position: relative; opacity: 1; transform: none; margin-bottom: 56px; }
+      body.fallback .panels { min-height: 0; }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+
+      @media (max-width: 980px) {
+        .telemetry { display: none; }
+        .stage { right: 20px; left: 78px; }
+      }
+      @media (max-width: 720px) {
+        .rail { display: none; }
+        .stage { left: 16px; right: 16px; top: auto; bottom: 64px; }
+        .topbar { font-size: 10px; padding: 14px 14px 10px; }
+        #section-label { display: none; }
+        .cross { display: none; }
+        h1 { font-size: 2.35rem; }
+        h2 { font-size: 1.85rem; }
+        .group { grid-template-columns: 1fr; gap: 6px; }
+        .groups { gap: 8px; margin-top: 14px; }
+        .card { padding: 8px 10px; }
+        .card p, .lede { font-size: 0.88rem; }
+        .principles { gap: 6px; margin-top: 12px; }
+        .vignette {
+          background:
+            linear-gradient(to top, rgba(7, 9, 11, 0.92) 0%, rgba(7, 9, 11, 0.55) 42%, transparent 70%);
+        }
+      }
+      @media (max-width: 720px) and (max-height: 740px) {
+        h2 { font-size: 1.55rem; }
+        .kicker { margin-bottom: 6px; }
+        .cards { gap: 6px; margin-top: 12px; }
+        .card { padding: 6px 9px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .brand i { animation: none; }
+        .panel { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="webgl" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scan" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div id="scroller" tabindex="0" aria-label="Portfolio sections">
+      <div class="step"></div>
+      <div class="step"></div>
+      <div class="step"></div>
+      <div class="step"></div>
+      <div class="step"></div>
+    </div>
+
+    <div class="cross" id="cross" aria-hidden="true"></div>
+
+    <div class="hud">
+      <header class="topbar">
+        <a class="brand" href="#identity" data-jump="0">
+          <i></i>
+          <span>RFB · SRE</span>
+        </a>
+        <div id="section-label">01 · Identity</div>
+        <div>UTC <b id="clock">--:--:--</b></div>
+      </header>
+
+      <nav class="rail" aria-label="Sections">
+        <button type="button" data-jump="0" aria-current="true">01</button>
+        <button type="button" data-jump="1">02</button>
+        <button type="button" data-jump="2">03</button>
+        <button type="button" data-jump="3">04</button>
+        <button type="button" data-jump="4">05</button>
+      </nav>
+
+      <aside class="telemetry" aria-label="Illustrative telemetry">
+        <header>
+          <span>Illustrative</span>
+          signal
+        </header>
+        <canvas id="spark" width="440" height="108"></canvas>
+        <dl class="metrics">
+          <div><dt>SLO reference</dt><dd>99.9%</dd></div>
+          <div><dt>Error budget</dt><dd>43m / 30d</dd></div>
+          <div><dt>Clouds</dt><dd>AWS · Azure</dd></div>
+          <div><dt>Signals</dt><dd>Prom · Grafana · ELK</dd></div>
+        </dl>
+      </aside>
+
+      <main class="stage">
+        <div class="panels">
+          <section class="panel on" id="identity" data-panel="0" aria-hidden="false">
+            <p class="kicker">Control plane · 01</p>
+            <h1>Rey Floriene Caspe Baste</h1>
+            <p class="role">Site Reliability Engineer</p>
+            <p class="lede">
+              I build, maintain, and improve reliable infrastructure and applications across cloud environments.
+              Automation, scalability, and systems you can actually observe.
+            </p>
+            <p class="motto">Automate everything. Monitor everything. Keep everything reliable.</p>
+            <div class="actions">
+              <a class="primary" href="https://github.com/reyflorienebaste" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="#stack" data-jump="1">Open the stack</a>
+            </div>
+          </section>
+
+          <section class="panel" id="stack" data-panel="1" inert aria-hidden="true">
+            <p class="kicker">Service catalog · 02</p>
+            <h2>Tools that keep the floor green.</h2>
+            <div class="groups">
+              <div class="group"><span>Cloud</span><div class="chips"><b><i></i>AWS</b><b><i></i>Azure</b></div></div>
+              <div class="group"><span>IaC</span><div class="chips"><b><i></i>Terraform</b></div></div>
+              <div class="group"><span>Runtime</span><div class="chips"><b><i></i>Docker</b><b><i></i>Kubernetes</b></div></div>
+              <div class="group"><span>Delivery</span><div class="chips"><b><i></i>GitHub Actions</b><b><i></i>Jenkins</b></div></div>
+              <div class="group"><span>Observe</span><div class="chips"><b><i></i>Prometheus</b><b><i></i>Grafana</b><b class="warn"><i></i>ELK</b></div></div>
+              <div class="group"><span>Automate</span><div class="chips"><b><i></i>Bash</b><b><i></i>Python</b><b><i></i>PowerShell</b></div></div>
+            </div>
+          </section>
+
+          <section class="panel" id="work" data-panel="2" inert aria-hidden="true">
+            <p class="kicker">Runbooks · 03</p>
+            <h2>Featured work.</h2>
+            <div class="cards">
+              <article class="card"><em>01</em><div><strong>AWS cost optimization</strong><p>Tighten cloud resources and bring infrastructure spend down.</p></div></article>
+              <article class="card"><em>02</em><div><strong>Kubernetes with ingress</strong><p>Deploy and manage containerized applications behind a clean edge.</p></div></article>
+              <article class="card"><em>03</em><div><strong>Terraform automation</strong><p>Provision cloud infrastructure as code instead of by hand.</p></div></article>
+              <article class="card"><em>04</em><div><strong>GitHub Actions CI/CD</strong><p>Streamline build, test, and deployment into one path.</p></div></article>
+              <article class="card"><em>05</em><div><strong>Prometheus &amp; Grafana</strong><p>A monitoring stack for signals you can trust during an incident.</p></div></article>
+              <article class="card"><em>06</em><div><strong>Internal tools with generative AI</strong><p>A simpler internal platform so repetitive work gets out of the way.</p></div></article>
+            </div>
+          </section>
+
+          <section class="panel" id="focus" data-panel="3" inert aria-hidden="true">
+            <p class="kicker">Operating focus · 04</p>
+            <h2>Reliability is a practice.</h2>
+            <ul class="principles">
+              <li>Site reliability engineering, from error budgets to the pager.</li>
+              <li>DevOps and infrastructure automation that removes toil.</li>
+              <li>High availability and disaster recovery designed before the outage.</li>
+              <li>Monitoring, observability, and log analytics as first-class features.</li>
+              <li>Cloud-native systems with security treated as part of reliability.</li>
+              <li>Learning in public: new tools, tighter feedback loops, calmer operations.</li>
+            </ul>
+          </section>
+
+          <section class="panel" id="signal" data-panel="4" inert aria-hidden="true">
+            <p class="kicker">Signal · 05</p>
+            <h2>Keep the lights green.</h2>
+            <p class="lede">
+              Passionate about automation, scalability, system reliability, and cloud-native technologies.
+              If the work is about making a platform harder to break, I want to see it.
+            </p>
+            <div class="actions">
+              <a class="primary" href="https://github.com/reyflorienebaste" target="_blank" rel="noopener noreferrer">github.com/reyflorienebaste</a>
+              <a href="https://reyflorienebaste.github.io/" target="_blank" rel="noopener noreferrer">Canonical site</a>
+            </div>
+            <p class="fine">
+              Some content on this page is for demonstration. The data-hall, telemetry trace, and reference SLO figures are illustrative, not a live production system. Details may change as the page evolves.
+            </p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="bottombar">
+        <div id="hint">Scroll the floor</div>
+        <div class="track" aria-hidden="true"><i id="progress"></i></div>
+        <div>Ap-southeast · design</div>
+      </footer>
+    </div>
+
+    <script src="vendor/three.min.js"></script>
+    <script>
+      (function () {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const labels = ["01 · Identity", "02 · Stack", "03 · Work", "04 · Focus", "05 · Signal"];
+        const scroller = document.getElementById("scroller");
+        const progress = document.getElementById("progress");
+        const sectionLabel = document.getElementById("section-label");
+        const hint = document.getElementById("hint");
+        const clock = document.getElementById("clock");
+        const cross = document.getElementById("cross");
+        const panels = [...document.querySelectorAll(".panel")];
+        const jumps = [...document.querySelectorAll("[data-jump]")];
+
+        function setClock() {
+          clock.textContent = new Date().toISOString().slice(11, 19);
+        }
+        setClock();
+        setInterval(setClock, 1000);
+
+        const spark = document.getElementById("spark");
+        const sctx = spark.getContext("2d");
+        const hist = Array.from({ length: 56 }, (_, i) => 0.55 + Math.sin(i / 4) * 0.12);
+        function drawSpark() {
+          const wobble = reduced ? 0 : Math.sin(performance.now() / 480) * 0.08;
+          hist.push(Math.min(0.92, Math.max(0.18, 0.58 + wobble + (Math.random() - 0.5) * 0.05)));
+          hist.shift();
+          const w = spark.width;
+          const h = spark.height;
+          sctx.clearRect(0, 0, w, h);
+          sctx.beginPath();
+          hist.forEach((v, i) => {
+            const x = (i / (hist.length - 1)) * w;
+            const y = h - v * (h - 8) - 4;
+            if (i === 0) sctx.moveTo(x, y);
+            else sctx.lineTo(x, y);
+          });
+          sctx.strokeStyle = "#3dff9a";
+          sctx.lineWidth = 2;
+          sctx.stroke();
+        }
+        drawSpark();
+        setInterval(drawSpark, reduced ? 4000 : 280);
+
+        const pointer = { x: 0, y: 0 };
+        window.addEventListener("pointermove", (e) => {
+          pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+          pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+          if (cross) {
+            cross.style.left = e.clientX + "px";
+            cross.style.top = e.clientY + "px";
+          }
+        });
+
+        jumps.forEach((el) => {
+          el.addEventListener("click", (e) => {
+            const index = Number(el.dataset.jump);
+            if (Number.isNaN(index)) return;
+            if (el.tagName === "A" && el.getAttribute("href")?.startsWith("http")) return;
+            e.preventDefault();
+            scroller.scrollTo({ top: index * scroller.clientHeight, behavior: reduced ? "auto" : "smooth" });
+          });
+        });
+
+        let active = 0;
+        let scrollP = 0;
+        function onScroll() {
+          const max = scroller.scrollHeight - scroller.clientHeight;
+          scrollP = max <= 0 ? 0 : scroller.scrollTop / max;
+          const index = Math.min(4, Math.round(scrollP * 4));
+          progress.style.width = (scrollP * 100).toFixed(2) + "%";
+          const hints = ["Scroll the floor", "Service catalog", "Runbooks", "Operating focus", "End of the floor"];
+          hint.textContent = hints[index];
+          if (index === active) return;
+          active = index;
+          panels.forEach((panel) => {
+            const on = Number(panel.dataset.panel) === index;
+            panel.classList.toggle("on", on);
+            panel.toggleAttribute("inert", !on);
+            panel.setAttribute("aria-hidden", on ? "false" : "true");
+          });
+          jumps.forEach((el) => {
+            if (el.tagName === "BUTTON") el.setAttribute("aria-current", String(Number(el.dataset.jump) === index));
+          });
+          sectionLabel.textContent = labels[index];
+        }
+        scroller.addEventListener("scroll", onScroll, { passive: true });
+        scroller.focus({ preventScroll: true });
+
+        const canvas = document.getElementById("webgl");
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+        } catch (err) {
+          document.body.classList.add("fallback");
+          return;
+        }
+        if (!renderer.getContext()) {
+          document.body.classList.add("fallback");
+          return;
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x07090b, 1);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x07090b, 0.055);
+        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+
+        scene.add(new THREE.HemisphereLight(0xc5fff0, 0x07090b, 0.55));
+        const key = new THREE.DirectionalLight(0xd7fff0, 1.1);
+        key.position.set(4, 8, 6);
+        scene.add(key);
+        const coreLight = new THREE.PointLight(0x3dff9a, 18, 16, 2);
+        coreLight.position.set(0, 1.8, -11);
+        scene.add(coreLight);
+        const aisleLight = new THREE.PointLight(0x8eebff, 6, 14, 2);
+        aisleLight.position.set(0, 3.2, 2);
+        scene.add(aisleLight);
+
+        const floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(80, 80),
+          new THREE.MeshStandardMaterial({ color: 0x0b100e, metalness: 0.72, roughness: 0.28 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        scene.add(floor);
+        const grid = new THREE.GridHelper(48, 48, 0x1f5a40, 0x12261c);
+        grid.position.y = 0.012;
+        scene.add(grid);
+
+        const rackMat = new THREE.MeshStandardMaterial({ color: 0x141c19, metalness: 0.62, roughness: 0.34 });
+        const faceMat = new THREE.MeshStandardMaterial({ color: 0x0c1210, metalness: 0.4, roughness: 0.55 });
+        const leds = [];
+        const anchors = [];
+
+        function makeRack(x, z, degraded) {
+          const group = new THREE.Group();
+          const body = new THREE.Mesh(new THREE.BoxGeometry(0.78, 2.25, 0.5), rackMat);
+          const face = new THREE.Mesh(new THREE.BoxGeometry(0.62, 2.05, 0.06), faceMat);
+          face.position.z = 0.26;
+          group.add(body, face);
+          for (let i = 0; i < 7; i += 1) {
+            const mat = new THREE.MeshBasicMaterial({
+              color: degraded && i % 2 === 0 ? 0xffb020 : 0x3dff9a,
+              transparent: true,
+            });
+            const led = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), mat);
+            led.position.set(0.24, -0.84 + i * 0.28, 0.3);
+            led.userData.i = i + x * 3 + z;
+            group.add(led);
+            leds.push(led);
+          }
+          group.position.set(x, 1.125, z);
+          if (x > 0) group.rotation.y = Math.PI;
+          scene.add(group);
+          const anchor = new THREE.Vector3(x > 0 ? x - 0.2 : x + 0.2, 2.15, z);
+          anchors.push(anchor);
+        }
+
+        [-6, -3, 0, 3, 6].forEach((z) => {
+          makeRack(-2.15, z, false);
+          makeRack(2.15, z, z === 0);
+        });
+
+        const core = new THREE.Group();
+        core.position.set(0, 1.7, -11);
+        const shell = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.05, 1),
+          new THREE.MeshBasicMaterial({ color: 0x3dff9a, wireframe: true, transparent: true, opacity: 0.55 })
+        );
+        const nucleus = new THREE.Mesh(
+          new THREE.SphereGeometry(0.38, 28, 28),
+          new THREE.MeshBasicMaterial({ color: 0xd8ffe9 })
+        );
+        const ringA = new THREE.Mesh(
+          new THREE.TorusGeometry(1.7, 0.012, 8, 90),
+          new THREE.MeshBasicMaterial({ color: 0x8eebff })
+        );
+        const ringB = ringA.clone();
+        ringA.rotation.x = Math.PI / 2.3;
+        ringB.rotation.x = Math.PI / 1.7;
+        ringB.rotation.y = 0.6;
+        core.add(shell, nucleus, ringA, ringB);
+        scene.add(core);
+
+        const corePoint = new THREE.Vector3(0, 1.7, -11);
+        const packets = anchors.map((anchor, i) => {
+          const pkt = new THREE.Mesh(
+            new THREE.SphereGeometry(0.045, 8, 8),
+            new THREE.MeshBasicMaterial({ color: i % 5 === 0 ? 0xffb020 : 0x8eebff })
+          );
+          pkt.userData = { a: anchor, b: corePoint, o: i * 0.09, s: 0.12 + (i % 4) * 0.02 };
+          scene.add(pkt);
+          return pkt;
+        });
+
+        const linePositions = [];
+        anchors.forEach((anchor) => {
+          linePositions.push(anchor.x, anchor.y, anchor.z, corePoint.x, corePoint.y, corePoint.z);
+        });
+        const lines = new THREE.LineSegments(
+          new THREE.BufferGeometry(),
+          new THREE.LineBasicMaterial({ color: 0x1f8f5a, transparent: true, opacity: 0.45 })
+        );
+        lines.geometry.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
+        scene.add(lines);
+
+        const pCount = 700;
+        const pArr = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount; i += 1) {
+          pArr[i * 3] = (Math.random() - 0.5) * 16;
+          pArr[i * 3 + 1] = Math.random() * 5;
+          pArr[i * 3 + 2] = -12 + Math.random() * 24;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute("position", new THREE.BufferAttribute(pArr, 3));
+        const dot = document.createElement("canvas");
+        dot.width = 32;
+        dot.height = 32;
+        const dotCtx = dot.getContext("2d");
+        const glow = dotCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+        glow.addColorStop(0, "rgba(255,255,255,1)");
+        glow.addColorStop(0.4, "rgba(255,255,255,0.45)");
+        glow.addColorStop(1, "rgba(255,255,255,0)");
+        dotCtx.fillStyle = glow;
+        dotCtx.fillRect(0, 0, 32, 32);
+        const particles = new THREE.Points(
+          pGeo,
+          new THREE.PointsMaterial({
+            color: 0xc8ffe2,
+            size: 0.07,
+            map: new THREE.CanvasTexture(dot),
+            transparent: true,
+            opacity: 0.85,
+            depthWrite: false,
+          })
+        );
+        scene.add(particles);
+
+        const shots = [
+          { p: new THREE.Vector3(0, 1.65, 12.2), t: new THREE.Vector3(0, 1.4, -2) },
+          { p: new THREE.Vector3(0.15, 1.55, 3.4), t: new THREE.Vector3(0, 1.35, -4) },
+          { p: new THREE.Vector3(-4.6, 3.5, 2.2), t: new THREE.Vector3(0, 1.2, -4) },
+          { p: new THREE.Vector3(4.4, 4.4, -6.5), t: new THREE.Vector3(0, 1.6, -11) },
+          { p: new THREE.Vector3(2.3, 1.7, -7.2), t: new THREE.Vector3(0, 1.7, -11) },
+        ];
+        const camPos = shots[0].p.clone();
+        const camLook = shots[0].t.clone();
+        const desiredPos = camPos.clone();
+        const desiredLook = camLook.clone();
+        camera.position.copy(camPos);
+        camera.lookAt(camLook);
+
+        function resize() {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        window.addEventListener("resize", resize);
+
+        const posAttr = particles.geometry.attributes.position;
+        function frame(now) {
+          requestAnimationFrame(frame);
+          const time = now * 0.001;
+          const travel = scrollP * (shots.length - 1);
+          const seg = Math.min(shots.length - 2, Math.floor(travel));
+          const local = travel - seg;
+          const eased = local * local * (3 - 2 * local);
+          desiredPos.lerpVectors(shots[seg].p, shots[seg + 1].p, eased);
+          desiredLook.lerpVectors(shots[seg].t, shots[seg + 1].t, eased);
+          desiredPos.x += pointer.x * 0.42;
+          desiredPos.y += -pointer.y * 0.16;
+          const damp = reduced ? 1 : 0.075;
+          camPos.lerp(desiredPos, damp);
+          camLook.lerp(desiredLook, damp);
+          camera.position.copy(camPos);
+          camera.lookAt(camLook);
+
+          if (!reduced) {
+            core.rotation.y = time * 0.22;
+            ringA.rotation.z = time * 0.35;
+            ringB.rotation.z = -time * 0.22;
+            nucleus.scale.setScalar(1 + Math.sin(time * 2.2) * 0.04);
+            coreLight.intensity = 16 + Math.sin(time * 2) * 3;
+            packets.forEach((pkt) => {
+              const u = (time * pkt.userData.s + pkt.userData.o) % 1;
+              pkt.position.lerpVectors(pkt.userData.a, pkt.userData.b, u);
+            });
+            leds.forEach((led) => {
+              const on = Math.sin(time * 3.2 + led.userData.i) > -0.2;
+              led.material.opacity = on ? 1 : 0.12;
+            });
+            for (let i = 0; i < posAttr.count; i += 1) {
+              let y = posAttr.getY(i) + 0.006;
+              if (y > 5.2) y = 0.05;
+              posAttr.setY(i, y);
+            }
+            posAttr.needsUpdate = true;
+          }
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(frame);
+        onScroll();
+      })();
+    </script>
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "c019e46a003e4ea6a50f172ff2c9c009"}'
+    ></script>
+  </body>
+</html>
