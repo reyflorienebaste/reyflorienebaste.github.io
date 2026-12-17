@@ -66,5 +66,3 @@ Here are some ideas to get you started:
 
 ##### Analytics counter from [GHPVC]
 [GHPVC]: https://github.com/antonkomarev/github-profile-views-counter/blob/master/README.md
-
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c019e46a003e4ea6a50f172ff2c9c009"}'></script><!-- End Cloudflare Web Analytics -->
